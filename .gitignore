@@ -1,0 +1,10 @@
+venv/
+runs/
+outputs/
+test_samples/
+__pycache__/
+*.pt
+.env
+*.zip
+tempCodeRunnerFile.py
+*.pptx
