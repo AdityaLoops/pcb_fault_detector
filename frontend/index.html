@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PCB Defect Inspection</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar glass">
+    <span class="brand">PCB<span>Inspect</span></span>
+    <span class="tag">YOLOv8 · 8 defect classes</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Automated Optical Inspection</p>
+        <h1>Spot the fault<br>before it ships.</h1>
+        <div class="upload glass">
+            <span id="spinner" class="spinner hidden"></span>
+          <input type="file" id="fileInput" accept="image/*">
+          <button id="inspectBtn" disabled>Run inspection</button>
+          <p id="message"></p>
+        </div>
+      </div>
+      <img class="board" src="board.webp" alt="">
+    </section>
+
+    <section class="results glass hidden" id="results">
+      <div id="statusBadge" class="badge"></div>
+      <div class="tiles">
+        <div class="tile"><span class="tile-num" id="total">-</span><span class="tile-label">Defects found</span></div>
+        <div class="tile"><span class="tile-num" id="ms">-</span><span class="tile-label">ms inference</span></div>
+      </div>
+      <div class="images">
+        <figure><img id="original" alt="Original"><figcaption>Original</figcaption></figure>
+        <figure><img id="annotated" alt="Annotated"><figcaption>Detected defects</figcaption></figure>
+      </div>
+      <ul id="breakdown"></ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

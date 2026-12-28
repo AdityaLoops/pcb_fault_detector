@@ -14,7 +14,7 @@ class Detection(BaseModel):
 class PredictionResponse(BaseModel):
     status: str
     total_defects: int
-    defect_breakdowns: dict[str, int]
+    defect_breakdown: dict[str, int]
     detections: list[Detection]
     inference_ms : float
     annotated_image : str
@@ -65,7 +65,7 @@ async def predict(file: UploadFile = File(...)):
         status = "Fail" if detections else "Pass",
         inference_ms = round(result.speed["inference"], 1),
         total_defects = len(detections),
-        defect_breakdowns = count, 
+        defect_breakdown = count, 
         detections = detections,
         annotated_image = "data:image/jpeg;base64," + image_b64
         )
