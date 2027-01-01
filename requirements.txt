@@ -1,6 +1,7 @@
-ultralytics==8.4.234
-fastapi
-uvicorn
-opencv-python-headless
-python-multipart
-pillow
+fastapi==0.170.9
+numpy==2.6.0
+onnxruntime==1.32.0
+opencv-python-headless==5.1.0.95
+pillow==13.0.0
+pydantic==2.14.4
+python-multipart==0.0.37

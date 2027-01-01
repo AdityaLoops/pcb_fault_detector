@@ -8,3 +8,5 @@ __pycache__/
 *.zip
 tempCodeRunnerFile.py
 *.pptx
+venv-slim/
+*.onnx

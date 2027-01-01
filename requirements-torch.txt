@@ -1,0 +1,6 @@
+ultralytics==8.4.234
+fastapi
+uvicorn
+opencv-python-headless
+python-multipart
+pillow
