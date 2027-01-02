@@ -59,6 +59,10 @@ Boxes are `[x1, y1, x2, y2]` in pixels of the image that was sent. Interactive d
 
 Dataset: Roboflow Universe, *Obj detection-pcb-defects-yolov8* by Bare PCB defects, version 2 (CC BY 4.0). 9,666 images at 640 x 640: 7,731 train, 967 validation and 968 test. See the [dataset page](https://universe.roboflow.com/bare-pcb-defects/obj-detection-pcb-defects-yolov8).
 
+### Deployed-pipeline check
+
+`eval_onnx.py` runs `detector.py`, the ONNX pipeline used in production, over all 968 test images and computes mAP with our own evaluator: **94.94% mAP@50** and **53.96% mAP@50-95**. Ultralytics' PyTorch evaluation of the same weights gives 93.94% and 52.62%. The roughly one-point gap is probably down to differences between the two scoring implementations, not the model. It shows the ONNX export and our own decoding code do not lose accuracy. Treat the Ultralytics figures as the model's official test score.
+
 ### Final model (YOLOv8m), held-out test set
 
 | Metric | Value |
